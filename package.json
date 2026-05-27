@@ -1,0 +1,10 @@
+{
+  "name": "ecom-tool",
+  "version": "1.0.0",
+  "description": "E-commerce Management System - Full Featured",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  }
+}
