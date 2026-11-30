@@ -1,40 +1,31 @@
-# EcomPro - E-Commerce Management System
+# E-Commerce Management System
 
-A complete e-commerce management dashboard that runs directly from **GitHub Pages** - no server, no database, no setup required!
+A complete management dashboard for a small e-commerce store — products, orders, inventory, customers and sales analytics in one place. No backend and no database setup: all data is stored in the browser (localStorage), so it works the moment it is deployed.
 
-## Live Demo
+## Modules
 
-After enabling GitHub Pages, your site will be live at:
-`https://SharifulHasanRoky.github.io/ecom-tool/`
+- **Dashboard** — revenue, order count, average order value, estimated profit, low-stock alerts, last-30-days sales chart, top products, recent orders.
+- **Products** — full CRUD (name, SKU, category, price, cost, stock, image), search and category filter, CSV import/export.
+- **Orders** — create orders with a product picker and live totals; stock is deducted automatically on order and restored on cancellation; statuses Pending → Confirmed → Shipped → Delivered / Cancelled; printable invoice per order.
+- **Inventory** — stock levels with low/out-of-stock highlighting, manual adjustments with reasons, full adjustment log.
+- **Customers** — built automatically from orders (grouped by phone): order count, total spent, order history.
+- **Settings** — store name, currency (BDT ৳ / USD $), low-stock threshold, full JSON backup export/restore, demo data load, clear all data.
 
-## Features
+The app seeds demo data on first run (8 products, 10 orders) so every screen works instantly; demo data can be cleared in Settings.
 
-- **Dashboard** - Revenue analytics, charts, order status, top products
-- **Products** - Add/Edit/Delete products, search, category filter
-- **Orders** - Create orders, view details, update status
-- **Customers** - Customer management with VIP tracking
-- **Categories** - Product category management
-- **Inventory** - Stock levels, value tracking, low-stock alerts
-- **Authentication** - Login system
+## Run locally
 
-## How to Enable (One Time)
+```bash
+npm install
+npm run dev
+```
 
-1. Go to your repo: https://github.com/SharifulHasanRoky/ecom-tool
-2. Click **Settings** (top menu)
-3. Click **Pages** (left sidebar)
-4. Under "Source" select **Deploy from a branch**
-5. Select **main** branch and **/ (root)** folder
-6. Click **Save**
-7. Wait 1-2 minutes, your site is LIVE!
-
-## Login
-
-- **Email:** admin@ecom.com
-- **Password:** admin123
+Open http://localhost:3000.
 
 ## Tech
 
-- Pure HTML/CSS/JavaScript (no frameworks)
-- localStorage for data persistence
-- Zero dependencies
-- Works on any static host (GitHub Pages, Netlify, Vercel)
+Next.js (App Router) + TypeScript, custom CSS, data layer in `lib/` (types, store, seed, utilities), one component per module in `components/`.
+
+## Note
+
+Data lives in a single browser's localStorage by design — use Settings → Export Backup to move data between browsers or keep a copy.
